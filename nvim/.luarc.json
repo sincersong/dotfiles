@@ -1,0 +1,48 @@
+{
+  "$schema": "https://raw.githubusercontent.com/sumneko/vscode-lua/master/setting/schema.json",
+  "runtime": {
+    "version": "Lua 5.1",
+    "path": [
+      "/usr/share/nvim/runtime/lua",
+      "/usr/share/nvim/runtime/lua/vim",
+      "/usr/share/nvim/runtime/lua/vim/lsp"
+    ]
+  },
+  "diagnostics": {
+    "globals": [
+      "vim",        // Neovim 核心 API
+      "describe",   // 测试框架相关
+      "it",
+      "before_each",
+      "after_each",
+      "pending",
+      "async"       // 异步相关
+    ],
+    "disable": [
+      "lowercase-global",    // 不强制要求全局变量首字母大写
+      "undefined-doc-name"   // 不检查未定义的文档名
+    ]
+  },
+  "workspace": {
+    "library": [
+      "/usr/share/nvim/runtime",  // Neovim 标准库
+      "${3rd}/luv/library",       // 第三方库
+      "~/.local/share/nvim/lazy"  // 你的插件目录（让 LSP 能索引插件 API）
+    ],
+    "ignoreDir": [".git", "node_modules"],
+    "ignoreSubmodules": true,
+    "maxPreload": 5000,
+    "preloadFileSize": 500
+  },
+  "completion": {
+    "enable": true,
+    "callSnippet": "Both",
+    "keywordSnippet": "Replace"
+  },
+  "hint": {
+    "enable": true,
+    "paramType": true,
+    "paramName": "All",
+    "arrayIndex": "Enable"
+  }
+}
